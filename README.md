@@ -2,10 +2,12 @@
 
 An experimental machine learning-based healthcare application that analyzes patient information and symptoms to generate disease predictions using a trained Machine Learning model.
 
-🌐 Live Demo
+Project Links
 
-🚀 Live Application: "Open MediCare AI" (https://YOUR-STREAMLIT-DEPLOYMENT-URL)
-
+- 🚀 Live Application: "MediCare AI – Live Demo" (https://medicare-ai-6bhv7ckveqjp6bjfeccghn.streamlit.app/)
+- 📂 GitHub Repository: "MediCare AI – Source Code" (https://github.com/Dhana-web-coder/MediCare-AI)
+- 👩‍💻 Developer Profile: "Dhana-web-coder – GitHub" (https://github.com/Dhana-web-coder)
+- 
 «Replace the link above with your actual deployed application URL after deployment.»
 
 ---
@@ -116,19 +118,12 @@ Open a terminal:
 cd MediCare_AI
 python api.py
 
-The API runs at:
-
-"http://127.0.0.1:5000"
-
 7. Run Streamlit Application
 
 Open another terminal from the project root and run:
 
 streamlit run MediCare_AI/app.py --server.port 8505
 
-Open the application:
-
-"http://localhost:8505"
 
 🔗 API Endpoint
 
@@ -156,11 +151,6 @@ MediCare AI is an educational machine learning project.
 👩‍💻 Developer
 
 Developed as a Machine Learning and Healthcare Data Analytics project.
-
-🔗 Project Links
-
-- Live Demo: "MediCare AI" (https://YOUR-STREAMLIT-DEPLOYMENT-URL)
-- GitHub Repository: "View Source Code" (YOUR-GITHUB-REPOSITORY-URL)
 
 ---
 
