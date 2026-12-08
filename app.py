@@ -90,9 +90,10 @@ def get_connection():
     return sqlite3.connect(DB_PATH)
 
 def create_tables():
-    conn = get_connection()
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
 
+    # Patients table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS patients (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -104,6 +105,7 @@ def create_tables():
         )
     """)
 
+    # Appointments table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS appointments (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -113,20 +115,28 @@ def create_tables():
         )
     """)
 
+    # Check existing appointment columns
+    cursor.execute("PRAGMA table_info(appointments)")
+    columns = [
+        row[1] for row in cursor.fetchall()
+    ]
+
+    # Add missing columns without deleting old records
+    if "appointment_time" not in columns:
+        cursor.execute("""
+            ALTER TABLE appointments
+            ADD COLUMN appointment_time TEXT
+        """)
+
+    if "reason" not in columns:
+        cursor.execute("""
+            ALTER TABLE appointments
+            ADD COLUMN reason TEXT
+        """)
+
     conn.commit()
     conn.close()
 
-def get_patients():
-    conn = get_connection()
-    df = pd.read_sql_query("SELECT * FROM patients", conn)
-    conn.close()
-    return df
-
-def get_appointments():
-    conn = get_connection()
-    df = pd.read_sql_query("SELECT * FROM appointments", conn)
-    conn.close()
-    return df
 
 create_tables()
 
