@@ -154,7 +154,21 @@ def get_patients():
     conn.close()
 
     return patients_df
+# ==========================================
+# GET APPOINTMENTS FUNCTION
+# ==========================================
 
+def get_appointments():
+    conn = sqlite3.connect(DB_PATH)
+
+    appointments_df = pd.read_sql_query(
+        "SELECT * FROM appointments ORDER BY id DESC",
+        conn
+    )
+
+    conn.close()
+
+    return appointments_df
 # =====================================
 # DATASET
 # =====================================
