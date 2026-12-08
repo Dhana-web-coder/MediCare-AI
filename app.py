@@ -139,6 +139,21 @@ def create_tables():
 
 
 create_tables()
+# ==========================================
+# GET PATIENTS FUNCTION
+# ==========================================
+
+def get_patients():
+    conn = sqlite3.connect(DB_PATH)
+
+    patients_df = pd.read_sql_query(
+        "SELECT * FROM patients ORDER BY id DESC",
+        conn
+    )
+
+    conn.close()
+
+    return patients_df
 
 # =====================================
 # DATASET
