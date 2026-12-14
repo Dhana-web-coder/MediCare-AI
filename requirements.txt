@@ -35,3 +35,5 @@ websockets==17.4
 flask
 flask-cors
 requests
+scikit-learn==1.5.2
+joblib
